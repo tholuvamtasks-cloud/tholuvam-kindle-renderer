@@ -1,0 +1,13 @@
+{
+  "name": "tholuvam-kindle-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@cf-wasm/resvg": "^0.4.0",
+    "wrangler": "^4.176.0"
+  }
+}
