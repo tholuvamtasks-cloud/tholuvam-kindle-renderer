@@ -4,8 +4,11 @@ import { Resvg } from "@cf-wasm/resvg/workerd";
 export default {
   async fetch(request, env) {
     try {
-     return new Response(
-  "Available bindings: " + Object.keys(env).join(", ")
+    const value = env.APPS_SCRIPT_SVG_URL;
+
+return new Response(
+  "Secret type: " + typeof value +
+  "\nSecret length: " + (value ? value.length : 0)
 );
 
       const [svgResponse, fontResponse] = await Promise.all([
