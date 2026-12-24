@@ -37,15 +37,15 @@ export default {
         );
       }
 
-      const svg = (await svgResponse.text()).trim();
+     const html = await svgResponse.text();
 
 return Response.json({
-  httpStatus: svgResponse.status,
   contentType: svgResponse.headers.get("content-type"),
-  responseLength: svg.length,
-  containsSvgTag: /<svg[\s>]/i.test(svg),
-  looksLikeHtml: /<html|<!doctype html/i.test(svg),
-  startsWithXml: /^<\?xml/i.test(svg)
+  pageTitle: (html.match(/<title[^>]*>(.*?)<\/title>/is) || [])[1] || "No title",
+  hasGoogleSignIn: /accounts\.google\.com|ServiceLogin/i.test(html),
+  hasAppsScriptError: /Exception:|Script function not found|Authorization required/i.test(html),
+  hasTholuvamText: /THOLUMAV OPERATIONS/i.test(html),
+  hasSvgText: /DAILY OPERATIONS OVERVIEW/i.test(html)
 });
 
       const fontBuffer = new Uint8Array(
