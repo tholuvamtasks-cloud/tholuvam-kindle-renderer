@@ -37,14 +37,16 @@ export default {
         );
       }
 
-      const svg = await svgResponse.text();
+      const svg = (await svgResponse.text()).trim();
 
-      if (!svg.includes("<svg")) {
-        return new Response(
-          "Dashboard endpoint did not return SVG",
-          { status: 502 }
-        );
-      }
+return Response.json({
+  httpStatus: svgResponse.status,
+  contentType: svgResponse.headers.get("content-type"),
+  responseLength: svg.length,
+  containsSvgTag: /<svg[\s>]/i.test(svg),
+  looksLikeHtml: /<html|<!doctype html/i.test(svg),
+  startsWithXml: /^<\?xml/i.test(svg)
+});
 
       const fontBuffer = new Uint8Array(
         await fontResponse.arrayBuffer()
