@@ -3,7 +3,7 @@ import { Resvg } from "@cf-wasm/resvg/workerd";
 export default {
   async fetch() {
     const fontUrl =
-      "https://raw.githubusercontent.com/google/fonts/main/apache/roboto/Roboto%5Bwght%5D.ttf";
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf";
 
     const fontResponse = await fetch(fontUrl);
 
