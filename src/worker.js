@@ -4,11 +4,9 @@ import { Resvg } from "@cf-wasm/resvg/workerd";
 export default {
   async fetch(request, env) {
     try {
-      if (!env.APPS_SCRIPT_SVG_URL) {
-        return new Response("Missing dashboard URL secret", {
-          status: 500
-        });
-      }
+     return new Response(
+  "Available bindings: " + Object.keys(env).join(", ")
+);
 
       const [svgResponse, fontResponse] = await Promise.all([
         fetch(env.APPS_SCRIPT_SVG_URL, {
