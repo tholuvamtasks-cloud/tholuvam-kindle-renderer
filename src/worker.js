@@ -37,14 +37,18 @@ export default {
         );
       }
 
-      const svg = (await svgResponse.text()).trim();
+      const body = (await svgResponse.text()).trim();
 
-      if (!/<svg[\s>]/i.test(svg)) {
-        return new Response(
-          "Dashboard endpoint did not return SVG",
-          { status: 502 }
-        );
-      }
+return Response.json({
+  status: svgResponse.status,
+  contentType: svgResponse.headers.get("content-type"),
+  responseLength: body.length,
+  containsSvg: /<svg[\s>]/i.test(body),
+  looksLikeHtml: /<html|<!doctype html/i.test(body),
+  isGoogleSignIn: /Google Drive: Sign-in|accounts\.google\.com|ServiceLogin/i.test(body),
+  hasDashboardTitle: /THOLUMAV OPERATIONS/i.test(body),
+  hasSvgHeading: /DAILY OPERATIONS OVERVIEW/i.test(body)
+});
 
       const fontBuffer = new Uint8Array(
         await fontResponse.arrayBuffer()
