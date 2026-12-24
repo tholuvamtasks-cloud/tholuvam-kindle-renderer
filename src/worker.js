@@ -4,15 +4,17 @@ import { Resvg } from "@cf-wasm/resvg/workerd";
 export default {
   async fetch(request, env) {
     try {
-    const value = env.APPS_SCRIPT_SVG_URL;
+      const dashboardUrl = env.APPS_SCRIPT_SVG_URL;
 
-return new Response(
-  "Secret type: " + typeof value +
-  "\nSecret length: " + (value ? value.length : 0)
-);
+      if (!dashboardUrl) {
+        return new Response("Missing dashboard URL secret", {
+          status: 500
+        });
+      }
 
+      // Fetch the latest dashboard SVG and Roboto font.
       const [svgResponse, fontResponse] = await Promise.all([
-        fetch(env.APPS_SCRIPT_SVG_URL, {
+        fetch(dashboardUrl, {
           redirect: "follow",
           cache: "no-store"
         }),
@@ -22,28 +24,33 @@ return new Response(
       ]);
 
       if (!svgResponse.ok) {
-        return new Response("Dashboard SVG fetch failed: " + svgResponse.status, {
-          status: 502
-        });
+        return new Response(
+          "Dashboard SVG fetch failed: " + svgResponse.status,
+          { status: 502 }
+        );
       }
 
       if (!fontResponse.ok) {
-        return new Response("Font download failed: " + fontResponse.status, {
-          status: 502
-        });
+        return new Response(
+          "Font download failed: " + fontResponse.status,
+          { status: 502 }
+        );
       }
 
       const svg = await svgResponse.text();
+
+      if (!svg.includes("<svg")) {
+        return new Response(
+          "Dashboard endpoint did not return SVG",
+          { status: 502 }
+        );
+      }
+
       const fontBuffer = new Uint8Array(
         await fontResponse.arrayBuffer()
       );
 
-      if (!svg.includes("<svg")) {
-        return new Response("The dashboard endpoint did not return SVG", {
-          status: 502
-        });
-      }
-
+      // Convert the live SVG dashboard into PNG.
       const renderer = await Resvg.async(svg, {
         font: {
           fontBuffers: [fontBuffer],
@@ -62,9 +69,10 @@ return new Response(
       });
 
     } catch (error) {
-      return new Response("Dashboard rendering error: " + error.message, {
-        status: 500
-      });
+      return new Response(
+        "Dashboard rendering error: " + error.message,
+        { status: 500 }
+      );
     }
   }
 };
