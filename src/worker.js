@@ -37,22 +37,20 @@ export default {
         );
       }
 
-     const html = await svgResponse.text();
+      const svg = (await svgResponse.text()).trim();
 
-return Response.json({
-  contentType: svgResponse.headers.get("content-type"),
-  pageTitle: (html.match(/<title[^>]*>(.*?)<\/title>/is) || [])[1] || "No title",
-  hasGoogleSignIn: /accounts\.google\.com|ServiceLogin/i.test(html),
-  hasAppsScriptError: /Exception:|Script function not found|Authorization required/i.test(html),
-  hasTholuvamText: /THOLUMAV OPERATIONS/i.test(html),
-  hasSvgText: /DAILY OPERATIONS OVERVIEW/i.test(html)
-});
+      if (!/<svg[\s>]/i.test(svg)) {
+        return new Response(
+          "Dashboard endpoint did not return SVG",
+          { status: 502 }
+        );
+      }
 
       const fontBuffer = new Uint8Array(
         await fontResponse.arrayBuffer()
       );
 
-      // Convert the live SVG dashboard into PNG.
+      // Convert SVG into a Kindle-compatible PNG.
       const renderer = await Resvg.async(svg, {
         font: {
           fontBuffers: [fontBuffer],
