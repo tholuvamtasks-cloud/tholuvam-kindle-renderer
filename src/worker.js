@@ -5,21 +5,10 @@ export default {
     const svg = `
       <svg xmlns="http://www.w3.org/2000/svg"
            width="1072" height="1448">
-        <rect width="100%" height="100%" fill="white"/>
-        <text x="536" y="650"
-              font-family="Arial"
-              font-size="54"
-              text-anchor="middle"
-              fill="black">
-          THOLUMAV OPERATIONS
-        </text>
-        <text x="536" y="730"
-              font-family="Arial"
-              font-size="32"
-              text-anchor="middle"
-              fill="black">
-          PNG RENDERING TEST
-        </text>
+        <rect width="1072" height="1448" fill="white"/>
+        <rect x="100" y="100" width="872" height="180" fill="black"/>
+        <rect x="100" y="350" width="400" height="100" fill="black"/>
+        <circle cx="536" cy="700" r="120" fill="black"/>
       </svg>`;
 
     const renderer = await Resvg.async(svg);
