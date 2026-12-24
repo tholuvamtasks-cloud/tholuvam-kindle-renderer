@@ -1,0 +1,6 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tholuvam-kindle-render-test",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-24"
+}
